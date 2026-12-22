@@ -1,18 +1,17 @@
 import { defineConfig, devices } from "@playwright/test";
 
-// Smoke tests of the showcase: every page and demo game loads on the WebGL2 backend without errors, and the
-// playground runs a project from IndexedDB through its service worker. Uses the repository's Playwright
-// (`npx playwright test -c showcase/playwright.config.ts` from the root, or `npm test` here).
-const PORT = Number(process.env.SHOWCASE_E2E_PORT ?? 4317);
+// Smoke tests of the landing page: the live scenes run on the WebGL2 backend without errors and the links to the
+// playground carry the language. Run them with `npm run test:e2e`.
+const PORT = Number(process.env.BRIO_E2E_PORT ?? 4318);
 
 export default defineConfig({
     testDir: "./e2e",
-    outputDir: "../test-results/showcase",
+    outputDir: "./test-results",
     fullyParallel: true,
     // Each test renders WebGL2 on the CPU (SwiftShader); more workers make frames too slow and timings flaky
     workers: 2,
     retries: process.env.CI ? 1 : 0,
-    reporter: "list",
+    reporter: process.env.CI ? [["list"], ["html", { open: "never" }]] : "list",
     timeout: 60_000,
     use: {
         baseURL: `http://127.0.0.1:${PORT}`,
@@ -27,13 +26,15 @@ export default defineConfig({
                 ...devices["Desktop Chrome"],
                 viewport: { width: 1280, height: 800 },
                 launchOptions: {
+                    // A browser that is already installed, instead of the one of this Playwright version
+                    executablePath: process.env.BRIO_E2E_CHROMIUM || undefined,
                     args: ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"],
                 },
             },
         },
     ],
     webServer: {
-        command: `node scripts/build-engine.mjs && node scripts/build-manifests.mjs && npx vite --port ${PORT} --strictPort --host 127.0.0.1`,
+        command: `npm run engine && npx vite --port ${PORT} --strictPort --host 127.0.0.1`,
         url: `http://127.0.0.1:${PORT}/`,
         reuseExistingServer: !process.env.CI,
         timeout: 120_000,
