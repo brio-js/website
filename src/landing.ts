@@ -7,8 +7,9 @@ import { GAMES } from "./games";
 import { highlightJS } from "./highlight";
 import { importPublic } from "./runtime-import";
 import { byId, within } from "./dom";
+import { PLAYGROUND } from "./links";
 
-mountChrome("home");
+mountChrome();
 
 // ---- Version from the engine build ----
 fetch("/engine/version.json")
@@ -86,7 +87,7 @@ async function startHero(): Promise<void> {
             }).observe(stage);
         }
     } catch (error) {
-        console.warn("[showcase] hero scene failed", error);
+        console.warn("[website] hero scene failed", error);
         loading.remove();
         stage.classList.add("no-webgl");
     }
@@ -158,7 +159,7 @@ function renderGames(): void {
     grid.innerHTML = GAMES.map(
         (game, i) => `
       <article class="game-card" style="--accent:${game.accent}; --tilt:${[-0.9, 0.7, 0.6, -0.8][i % 4]}deg">
-        <a class="game-poster" href="/play?game=${game.id}" data-game="${game.id}" aria-label="${t("games.play")}: ${game.title}">
+        <a class="game-poster" href="${PLAYGROUND}/play?game=${game.id}" data-game="${game.id}" aria-label="${t("games.play")}: ${game.title}">
           <img src="/games/${game.id}/poster.webp" alt="" loading="lazy" onerror="this.style.display='none'"/>
           <span class="game-kind">${game.kind} · WebGL2</span>
           <span class="game-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg></span>
@@ -168,8 +169,8 @@ function renderGames(): void {
           <p>${pick(game.tagline)}</p>
           <ul class="game-features">${game.features.map((f) => `<li class="chip">${f}</li>`).join("")}</ul>
           <div class="game-actions">
-            <a class="btn small" href="/play?game=${game.id}">${t("games.play")}</a>
-            <a class="link-edit" href="/playground?template=${game.id}">${t("games.edit")} →</a>
+            <a class="btn small" href="${PLAYGROUND}/play?game=${game.id}">${t("games.play")}</a>
+            <a class="link-edit" href="${PLAYGROUND}/playground?template=${game.id}">${t("games.edit")} →</a>
           </div>
         </div>
       </article>`,
@@ -198,7 +199,7 @@ grid.addEventListener("pointerover", (event) => {
     frame.tabIndex = -1;
     frame.setAttribute("aria-hidden", "true");
     const timer = window.setTimeout(() => {
-        frame.src = `/games/${poster.dataset.game}/index.html?demo=1&mute=1&lang=${getLang()}`;
+        frame.src = `${PLAYGROUND}/games/${poster.dataset.game}/index.html?demo=1&mute=1&lang=${getLang()}`;
         frame.addEventListener("load", () => setTimeout(() => poster.classList.add("previewing"), 600));
         poster.appendChild(frame);
     }, 280);

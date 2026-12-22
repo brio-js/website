@@ -4,5 +4,5 @@ import { mountChrome } from "./chrome";
 import { capySVG } from "./mascot";
 import { byId } from "./dom";
 
-mountChrome("home");
+mountChrome();
 byId("notfound-capy").innerHTML = capySVG({ pose: "sleep" });
