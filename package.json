@@ -3,7 +3,7 @@
     "private": true,
     "version": "1.0.0",
     "type": "module",
-    "description": "The BrioJS website: landing page of the engine.",
+    "description": "The landing page of BrioJS, with the engine running inside it.",
     "repository": {
         "type": "git",
         "url": "git+https://github.com/brio-js/website.git"

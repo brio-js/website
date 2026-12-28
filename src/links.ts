@@ -4,7 +4,7 @@ import { getLang } from "./i18n";
 
 export const WEBSITE = "";
 export const PLAYGROUND = "https://playground.briojs.gregorium.com";
-export const GITHUB_URL = "https://github.com/brio-js/brio-js";
+export const GITHUB_URL = "https://github.com/brio-js/core";
 export const NPM_URL = "https://www.npmjs.com/package/@brio-js/core";
 
 const OTHER_SITE = new URL(PLAYGROUND).origin;
