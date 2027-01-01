@@ -5,7 +5,7 @@
     "": {
       "name": "brio-website",
       "devDependencies": {
-        "@brio-js/core": "0.4.0",
+        "@brio-js/core": "0.4.1",
         "@playwright/test": "1.64.1",
         "@types/node": "^26.6.12",
         "typescript": "~5.9.3",
@@ -14,7 +14,7 @@
     },
   },
   "packages": {
-    "@brio-js/core": ["@brio-js/core@0.4.0", "", {}, "sha512-0qjc+2Mq4R9k6eYUyxhNAmyw7DOKmsZME7Z8C/E5vUi/jCp+FInCu+e54cUlOZ9FbtI/AYl2zhjhpNZsupfu2w=="],
+    "@brio-js/core": ["@brio-js/core@0.4.1", "", {}, "sha512-0tfgM+HpxOMMJqFFcZIYNWicP5rGQdfDBZYmfN7B1KcAb25Mch2D2xXLdruFzaE06FnqxBeQAG6Zj3/kHhqsIw=="],
 
     "@oxc-project/types": ["@oxc-project/types@0.156.0", "", {}, "sha512-1Duyg48TdJNdyhEB8Xn1L36bT9Pv6GUtlKjHxOys8xkaF/rQq3XJE+bAurSK/AgIz5mGFsb77cn9Pb20+WCScw=="],
 
